@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BC Awareness - Conscientização sobre o Câncer de Mama</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e91e63;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #e91e63;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+            padding: 80px 0;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .pink-ribbon {
+            font-size: 8rem;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #e91e63;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-link-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-link-card h3 {
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .pink-ribbon {
+                font-size: 4rem;
+            }
+
+            .nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Hidden sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <span class="logo-text">BC Awareness</span>
+                </a>
+                <nav class="nav">
+                    <a href="#" class="nav-link" onclick="showPage('home')">Início</a>
+                    <a href="#" class="nav-link" onclick="showPage('sobre')">Sobre o Câncer de Mama</a>
+                    <a href="#" class="nav-link" onclick="showPage('prevencao')">Prevenção</a>
+                    <a href="#" class="nav-link" onclick="showPage('hospitais')">Hospitais</a>
+                    <a href="#" class="nav-link" onclick="showPage('contato')">Contato</a>
+                    <a href="#" class="btn btn-primary" onclick="showPage('cadastro')">Cadastre-se</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>A prevenção é o primeiro passo</h1>
+                        <p>Informações essenciais sobre o câncer de mama para você e sua família</p>
+                        <a href="#" class="btn btn-primary" onclick="showPage('prevencao')">Saiba mais sobre a prevenção</a>
+                    </div>
+                    <div class="hero-image">
+                        <div class="pink-ribbon">🎀</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="stats section">
+            <div class="container">
+                <h2 class="text-center mb-4">Dados Importantes</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="stat-number">1 em 8</div>
+                        <div class="stat-text">mulheres desenvolverão câncer de mama</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-text">de cura quando detectado precocemente</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-number">40+</div>
+                        <div class="stat-text">anos é a idade recomendada para mamografia</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Links Rápidos -->
+        <section class="quick-links section">
+            <div class="container">
+                <h2 class="text-center mb-4">Acesso Rápido</h2>
+                <div class="grid grid-3">
+                    <div class="card" onclick="showPage('prevencao')">
+                        <div class="quick-link-icon">🛡️</div>
+                        <h3>Dicas de Prevenção</h3>
+                        <p>Hábitos saudáveis e cuidados preventivos</p>
+                    </div>
+                    <div class="card" onclick="showPage('prevencao')">
+                        <div class="quick-link-icon">👐</div>
+                        <h3>Como Fazer o Autoexame</h3>
+                        <p>Passo a passo detalhado e ilustrado</p>
+                    </div>
+                    <div class="card" onclick="showPage('sobre')">
+                        <div class="quick-link-icon">⚠️</div>
+                        <h3>Sinais e Sintomas</h3>
+                        <p>Identifique os principais sinais de alerta</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sobre Page -->
+    <div id="sobre" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h1 class="text-center mb-4">Sobre o Câncer de Mama</h1>
+                
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="quick-link-icon">📊</div>
+                        <h3>Estatística</h3>
+                        <p>É o segundo tipo de câncer mais comum entre as mulheres no Brasil</p>
+                    </div>
+                    <div class="card">
+                        <div class="quick-link-icon">👥</div>
+                        <h3>Incidência</h3>
+                        <p>Representa cerca de 25% de todos os casos de câncer que afetam o sexo feminino</p>
+                    </div>
+                    <div class="card">
+                        <div class="quick-link-icon">💪</div>
+                        <h3>Tratamento</h3>
+                        <p>Quando detectado precocemente, tem excelentes chances de cura</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Prevenção Page -->
+    <div id="prevencao" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h1 class="text-center mb-4">Prevenção e Cuidados</h1>
+                
+                <h2>Hábitos Saudáveis</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="quick-link-icon">🥗</div>
+                        <h3>Alimentação Balanceada</h3>
+                        <p>Consuma frutas, verduras, legumes e evite alimentos processados</p>
+                    </div>
+                    <div class="card">
+                        <div class="quick-link-icon">🏃♀️</div>
+                        <h3>Exercícios Físicos</h3>
+                        <p>Pratique atividades físicas regularmente. 150 minutos por semana</p>
+                    </div>
+                    <div class="card">
+                        <div class="quick-link-icon">🚫</div>
+                        <h3>Evite Álcool e Tabaco</h3>
+                        <p>O consumo excessivo aumenta significativamente o risco</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hospitais Page -->
+    <div id="hospitais" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h1 class="text-center mb-4">Hospitais e Atendimento Médico</h1>
+                
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3>Hospital das Clínicas - SP</h3>
+                        <p><strong>Tipo:</strong> SUS</p>
+                        <p><strong>Telefone:</strong> (11) 2661-0000</p>
+                        <p><strong>Especialidades:</strong> Oncologia, Mastologia</p>
+                    </div>
+                    <div class="card">
+                        <h3>Hospital Sírio-Libanês - SP</h3>
+                        <p><strong>Tipo:</strong> Convênio</p>
+                        <p><strong>Telefone:</strong> (11) 3394-5000</p>
+                        <p><strong>Convênios:</strong> Bradesco, SulAmérica, Amil</p>
+                    </div>
+                    <div class="card">
+                        <h3>INCA - RJ</h3>
+                        <p><strong>Tipo:</strong> SUS</p>
+                        <p><strong>Telefone:</strong> (21) 3207-1000</p>
+                        <p><strong>Especialidades:</strong> Oncologia, Radioterapia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cadastro Page -->
+    <div id="cadastro" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h1 class="text-center mb-4">Cadastre-se</h1>
+                
+                <div style="max-width: 500px; margin: 0 auto; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <form>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Nome Completo</label>
+                            <input type="text" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">E-mail</label>
+                            <input type="email" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Telefone</label>
+                            <input type="tel" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Criar Conta</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contato Page -->
+    <div id="contato" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h1 class="text-center mb-4">Entre em Contato</h1>
+                
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="quick-link-icon">📧</div>
+                        <h3>E-mail</h3>
+                        <p>contato@bcawareness.com.br</p>
+                    </div>
+                    <div class="card">
+                        <div class="quick-link-icon">📞</div>
+                        <h3>Telefone</h3>
+                        <p>(11) 3000-0000</p>
+                    </div>
+                    <div class="card">
+                        <div class="quick-link-icon">⏰</div>
+                        <h3>Horário</h3>
+                        <p>Segunda a Sexta: 8h às 18h</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
